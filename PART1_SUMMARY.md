@@ -1,5 +1,34 @@
 # Part 1 Summary
 
+## Staff Engineer Takeaway
+
+> Put probabilistic intelligence inside deterministic system boundaries.
+
+```mermaid
+flowchart LR
+    A["Deterministic Retrieval<br/>BM25"] --> B["Probabilistic Reasoning<br/>LLM"]
+    B --> C["Deterministic Control<br/>Python Loop"]
+    C --> D["Validation<br/>Budget + Support + Tests"]
+```
+
+最重要的不是“会调用 LLM”，而是明确：
+
+- 哪些判断交给 LLM。
+- 哪些规则必须由代码强制执行。
+- LLM 与代码使用什么 contract 通信。
+- 模型出错时，系统如何限制影响。
+
+对应到 Part 1：
+
+| Component | Responsibility |
+|---|---|
+| BM25 | Deterministic retrieval |
+| LLM | Classification, reasoning, writing |
+| JSON protocol | Interface contract |
+| Python loop | Control plane and hop budget |
+| Support filtering | Output validation |
+| Tests and cache | Reliability and cost control |
+
 ## 1.1 Email Priority
 
 一次 LLM call 将邮件分类为 `urgent`、`normal` 或 `ignore`；回复没有明确标签时返回 `unknown`。
@@ -78,33 +107,4 @@ LLM 与代码通过简单 JSON protocol 通信：
 ```json
 {"action":"search","query":"next query"}
 ```
-
-## Staff Engineer Takeaway
-
-> Put probabilistic intelligence inside deterministic system boundaries.
-
-```mermaid
-flowchart LR
-    A["Deterministic Retrieval<br/>BM25"] --> B["Probabilistic Reasoning<br/>LLM"]
-    B --> C["Deterministic Control<br/>Python Loop"]
-    C --> D["Validation<br/>Budget + Support + Tests"]
-```
-
-最重要的不是“会调用 LLM”，而是明确：
-
-- 哪些判断交给 LLM。
-- 哪些规则必须由代码强制执行。
-- LLM 与代码使用什么 contract 通信。
-- 模型出错时，系统如何限制影响。
-
-对应到 Part 1：
-
-| Component | Responsibility |
-|---|---|
-| BM25 | Deterministic retrieval |
-| LLM | Classification, reasoning, writing |
-| JSON protocol | Interface contract |
-| Python loop | Control plane and hop budget |
-| Support filtering | Output validation |
-| Tests and cache | Reliability and cost control |
 
