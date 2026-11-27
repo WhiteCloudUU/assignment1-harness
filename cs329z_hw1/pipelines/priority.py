@@ -1,4 +1,8 @@
-"""Email priority classification."""
+"""Problem 1.1: classify one email with one LLM call.
+
+Return urgent, normal, ignore, or unknown with a non-empty reason. The email
+must not be modified; a reply without one clear label becomes unknown.
+"""
 
 import json
 import re
